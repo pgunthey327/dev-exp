@@ -1,16 +1,33 @@
-import axios from "axios";
-
 export const generateContent = async (prompt, caller, model) => {
     console.log("Caller: " + caller + " using model: " + model);
-    const response = await axios.post(`${process.env.baseUrl}/api/chat`, {
-        "model": model,
-        "messages": [{
-            "role": "user",
-            "content": prompt
-        }],
-        "stream": false,
-        "format": "json"
-    });
-    console.log("Response:", response.data.message.content);
-    return JSON.parse(response.data.message.content);
+    let responseJson = null;
+    if (model === "qwen") {
+        const res = await fetch(`${process.env.baseUrl}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                model: "qwen3:0.6b",
+                messages: [
+                    {
+                        role: "user",
+                        content: prompt
+                    }
+                ],
+                stream: false,
+                format: "json"
+            })
+        });
+
+        if (!res.ok) {
+            const text = await res.text();
+            throw new Error(`Request failed ${res.status}: ${text}`);
+        }
+
+        responseJson = await res.json();
+    } else {
+        // aws bedrock or other models can be added here
+    }
+
+    console.log("Response:", responseJson.message.content);
+    return JSON.parse(responseJson.message.content);
 }

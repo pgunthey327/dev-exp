@@ -8,10 +8,10 @@ import reportingAgent from "./agents/reportingAgent.js";
 const model = "qwen";
 process.env.baseUrl = process.env.LLM_BASE_URL || "http://localhost:11434";
 
-export default async function orchestrator(){
+export default async function orchestrator(input){
   console.log("Orchestrator started running...");
   let response = "";
-    response += await extractionAgent(model) + "\\n";
+    response += await extractionAgent(input, model) + "\\n";
     response += await envSetupAgent(model) + "\\n";
     response += await buildAgent(model) + "\\n";
     response += await deployAgent(model) + "\\n";

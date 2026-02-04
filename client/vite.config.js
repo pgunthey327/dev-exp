@@ -3,12 +3,12 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 export default defineConfig({
-  plugins: [react(), viteSingleFile(), nodePolyfills({protocolImports: true})],
-  resolve: {
-    alias: {
-      '@dev-exp/server': path.resolve(__dirname, '../server/dist/orchestrator.js')
-    }
-  }
+  plugins: [react(), viteSingleFile(), nodePolyfills({ protocolImports: true })],
+
 });

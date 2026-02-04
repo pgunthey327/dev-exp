@@ -30,12 +30,11 @@ async function buildOrchestrator() {
 
   // Build the server index
   await build({
-    entryPoints: ['index.js'],
+    entryPoints: ['src/agenticOrchestration/orchestrator.js'],
     bundle: true,
     platform: 'node',
     format: 'esm',
-    outfile: 'dist/index.js',
-    external: ['express', 'axios'],
+    outfile: 'dist/index.js'
   });
   console.log('✓ Built index.js for Node.js');
 }
