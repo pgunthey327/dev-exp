@@ -9,7 +9,7 @@ index.use(express.json());
 
 index.post('/api/runAgents', async (req, res) => {
   try {
-    const text = req.body.text;
+    const text = req.body.text || req.body.prompt;
     const response = await orchestrator(text);
     res.status(200).json({ message: response });
   } catch (error) {

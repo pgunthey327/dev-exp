@@ -5,7 +5,7 @@ import deployAgent from "./agents/deployAgent.js";
 import validationAgent from "./agents/validationAgent.js";
 import reportingAgent from "./agents/reportingAgent.js";
 
-const model = "qwen";
+const model = "bedrock";
 process.env.baseUrl = process.env.LLM_BASE_URL || "http://localhost:11434";
 
 export default async function orchestrator(input){

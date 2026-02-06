@@ -24,10 +24,20 @@ export const generateContent = async (prompt, caller, model) => {
         }
 
         responseJson = await res.json();
+        console.log("Response:", responseJson.message.content);
+        return JSON.parse(responseJson.message.content);
     } else {
         // aws bedrock or other models can be added here
+        const res = await (await fetch('', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                prompt: prompt
+            })
+        })).json();
+        console.log('Response:', res);
+        return res;
     }
 
-    console.log("Response:", responseJson.message.content);
-    return JSON.parse(responseJson.message.content);
+    
 }
